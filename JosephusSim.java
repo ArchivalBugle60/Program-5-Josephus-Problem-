@@ -10,15 +10,30 @@ public class JosephusSim {
       try {
          // load names from the file in order, generating a singly linked list of PersonNodes
          Scanner file = new Scanner(new File(fileName));
+         while (file.hasNextLine()) {
+            String str = file.nextLine();
+            add(str);
+         }
          
          // make the ring circular by attaching last node's next to front
-         
+         PersonNode cur = front;
+         while (cur.next != null) {
+            cur = cur.next;
+            
+         }
+         cur.next=front;
          // generate, print, and save the random elimination count
+         Random r = new Random();
+         eliminationCount = r.nextInt(size/2) +1;;
+         System.out.println("=== Elimination count is " + elimCount + " ===");
+         
+         
 
       } catch (FileNotFoundException e) {
          System.out.println("Something went wrong with " + fileName);
       }
    }
+
    
    // optional helper method for constructing the circle
    private void add(String val) {
