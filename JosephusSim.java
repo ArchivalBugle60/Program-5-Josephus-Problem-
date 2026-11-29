@@ -40,12 +40,27 @@ public class JosephusSim {
    }
    
    public void eliminate() {
+      if(size ==1) {
+         return;
+      }
       // count to the elimination count
+      PersonNode cur = front;
+      PersonNode prev = front;
+      while (prev.next!= front) {
+         prev = prev.next;
+      }
       
+      
+      for (int i = 1; i < eliminationCount ;i++ ) {
+         prev = cur;
+         cur = cur.next;
+      }
       // print who will be eliminated
-      
+      System.out.println(cur.name + " eliminated!");
       // eliminate the person and update "front" of the circle and size
-
+      prev.next = cur.next;
+      front = cur.next;
+      size--;
    }
    
    public boolean isOver() {
