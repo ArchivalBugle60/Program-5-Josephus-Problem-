@@ -24,8 +24,8 @@ public class JosephusSim {
          cur.next=front;
          // generate, print, and save the random elimination count
          Random r = new Random();
-         eliminationCount = r.nextInt(size/2) +1;;
-         System.out.println("=== Elimination count is " + elimCount + " ===");
+         eliminationCount = r.nextInt(size/2) +1;
+         System.out.println("=== Elimination count is " + eliminationCount + " ===");
          
          
 
@@ -33,10 +33,20 @@ public class JosephusSim {
          System.out.println("Something went wrong with " + fileName);
       }
    }
-
    
    // optional helper method for constructing the circle
    private void add(String val) {
+      PersonNode newNode = new PersonNode(val);
+      if (front == null) {
+         front = newNode;
+      }else {
+         PersonNode cur = front;
+         while (cur.next != null) {
+            cur = cur.next;
+         }
+         cur.next = newNode;
+      }
+      size++;
    }
    
    public void eliminate() {
@@ -69,11 +79,16 @@ public class JosephusSim {
    }
    
    public String toString() {
-      // if there's only one person left, print them as the last survivor
-      
-      // if many, print survivors (watch out for infinite loop since list is circular)
-
-      return "";
+      if (size ==1) {
+         return "Last survivor: " + front.name;
+      }
+      String res = "";
+      PersonNode cur = front;
+      for (int i = 0; i < size; i++) {
+         res = res +cur.name + " ";
+         cur = cur.next;
+      }
+      return res;
    }
 
 
@@ -84,4 +99,3 @@ public class JosephusSim {
 
 
 
-// i only worked on isOver(), this project is incomplete for now, i will work on it 
